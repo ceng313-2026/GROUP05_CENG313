@@ -1,6 +1,6 @@
 # v12.7 "Buyuk Veri" — asama 1b: mirror acigini kapatmak icin 3.900 episode.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_collect_v12_7b.log"
 $env:PYTHONIOENCODING = "utf-8"

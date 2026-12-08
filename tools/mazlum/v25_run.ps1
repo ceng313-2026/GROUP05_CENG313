@@ -1,6 +1,6 @@
 # v25: 300-game confirmation of v24 + mixed fine-tune (full + hard duplicated).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v25.log"
 $env:PYTHONIOENCODING = "utf-8"

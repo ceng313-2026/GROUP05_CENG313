@@ -1,6 +1,6 @@
 # v37 resume: finish the last 5 epochs from ep20 and evaluate ep25.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v37_resume.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -1,6 +1,6 @@
 # v20: big brain (v19) fine-tuned on v15 targeted data, then screen + 1000-game confirm.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v20.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -28,7 +29,7 @@ def main() -> int:
     workers = max(1, min(args.workers, args.games))
     per = [args.games // workers + (1 if i < args.games % workers else 0)
            for i in range(workers)]
-    tmp = Path("/tmp/opencode/mk_parallel")
+    tmp = Path(tempfile.gettempdir()) / "mk_parallel"
     tmp.mkdir(parents=True, exist_ok=True)
     jobs = []
     for i, n in enumerate(per):

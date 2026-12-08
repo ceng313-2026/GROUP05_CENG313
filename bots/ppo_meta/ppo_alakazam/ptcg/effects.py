@@ -87,7 +87,8 @@ def _build_tables():
         return _tables
     from cg.api import all_card_data, all_attack, CardType
 
-    recs = json.load(open(_JSON))["records"]
+    with open(_JSON, encoding="utf-8") as fh:
+        recs = json.load(fh)["records"]
     cards = {c.cardId: c for c in all_card_data()}
     attacks = {a.attackId: a for a in all_attack()}
     by_card_attack = {

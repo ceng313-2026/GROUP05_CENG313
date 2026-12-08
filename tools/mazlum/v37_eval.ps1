@@ -1,6 +1,6 @@
 # Evaluate existing v37 checkpoints (Slowking) vs the Dragapult bot.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v37_eval.log"
 $env:PYTHONIOENCODING = "utf-8"

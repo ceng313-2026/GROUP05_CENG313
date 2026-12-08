@@ -1,6 +1,6 @@
 # v31: big-arch Slowking fine-tuned on the full dataset (both sides, 168k rows).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v31.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -1,6 +1,6 @@
 # Round-robin: candidates vs a fixed battery (dragapult, public_alakazam, public_meta).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_roundrobin.log"
 $env:PYTHONIOENCODING = "utf-8"

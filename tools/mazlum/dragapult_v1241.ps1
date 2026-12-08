@@ -1,6 +1,6 @@
 # v12.4.1: fine-tune the 73.5% v12.3 model with anti-meta weight 0.5 (5 epochs, lr 1e-4).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v1241.log"
 

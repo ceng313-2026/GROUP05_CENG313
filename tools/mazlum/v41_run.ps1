@@ -1,6 +1,6 @@
 # v41: Banette specialist with feature v2 + big arch (345k rows from 2,148 wins).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v41.log"
 $env:PYTHONIOENCODING = "utf-8"

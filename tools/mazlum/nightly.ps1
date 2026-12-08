@@ -1,7 +1,7 @@
 # Mazlum nightly loop: collect -> build -> train -> 1000-game arena.
 # Run with:  powershell -NoProfile -ExecutionPolicy Bypass -File tools\mazlum\nightly.ps1
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_nightly.log"
 

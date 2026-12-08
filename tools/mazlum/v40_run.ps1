@@ -1,6 +1,6 @@
 # v40: Dragapult specialist (500k rows, Dragapult-win episodes, feature v2).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v40.log"
 $env:PYTHONIOENCODING = "utf-8"

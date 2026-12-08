@@ -183,6 +183,8 @@ def agent(obs_dict: dict) -> list[int]:
         ROT["est"] -= time.time() - t0
         return ans
     except Exception:
+        if os.environ.get("PTCG_STRICT"):
+            raise
         if os.environ.get("PTCG_DEBUG"):
             import traceback
             traceback.print_exc()

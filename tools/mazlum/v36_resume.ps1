@@ -1,6 +1,6 @@
 # Resume v36 (wide arch) from the latest per-epoch checkpoint, then evaluate.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v36_resume.log"
 $env:PYTHONIOENCODING = "utf-8"

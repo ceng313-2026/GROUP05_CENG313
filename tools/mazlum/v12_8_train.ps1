@@ -1,6 +1,6 @@
 # v12.8 "Devasa Mimari" — 6 blok x 8 bas x d128, 871k satir, sifirdan.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v12_8.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -1,6 +1,6 @@
 # v17 resume: complete epochs 13-15 from epoch_012, then expose them in v17_epochs.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v17_resume.log"
 $env:PYTHONIOENCODING = "utf-8"

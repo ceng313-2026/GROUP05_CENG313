@@ -1,6 +1,6 @@
 # v21: matchup-targeted fine-tune (Hydrapple/Archaludon/Festival/Grimmsnarl/Lopunny) from v15.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v21.log"
 $env:PYTHONIOENCODING = "utf-8"

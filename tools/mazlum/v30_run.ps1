@@ -1,6 +1,6 @@
 # v30: continue generalist->specialist beyond 10 epochs (val still improving).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v30.log"
 $env:PYTHONIOENCODING = "utf-8"

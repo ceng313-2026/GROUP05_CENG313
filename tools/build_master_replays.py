@@ -13,7 +13,7 @@ Outputs (default: results/):
 """
 from __future__ import annotations
 
-import argparse, json, re, sys
+import argparse, json, re, sys, tempfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -98,7 +98,7 @@ def main() -> int:
     # Use the complete top20 plan, not only the last download queue.
     plan_path = args.out_dir / "high_elo_plan.json"
     if not plan_path.is_file():
-        plan_path = Path("/tmp/opencode/high_elo_plan/plan.json")
+        plan_path = Path(tempfile.gettempdir()) / "high_elo_plan" / "plan.json"
     if plan_path.is_file():
         plan = json.loads(plan_path.read_text())
         for team in plan.get("top20", []):

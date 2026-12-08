@@ -1,6 +1,6 @@
 # v42: fine-tune v21 on a 50/50 mix of general Banette and Banette-vs-Alakazam data.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v42.log"
 $env:PYTHONIOENCODING = "utf-8"

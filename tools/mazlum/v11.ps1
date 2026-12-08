@@ -1,6 +1,6 @@
 # v11: retrain on the anti-meta augmented dataset, then measure 1000 games.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v11.log"
 

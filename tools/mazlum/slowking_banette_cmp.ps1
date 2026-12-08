@@ -1,6 +1,6 @@
 # Compare v22 vs v26 vs Banette bot (general strength check), same seed.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_slowking_banette_cmp.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -1,6 +1,6 @@
 # v33: feature-schema v2 (47/44 dims), big arch, same rows as v27 for a clean A/B.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v33.log"
 $env:PYTHONIOENCODING = "utf-8"

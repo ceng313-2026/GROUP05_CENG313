@@ -28,7 +28,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import re
 import shutil
@@ -108,7 +107,14 @@ def _run_pair(
     ]
     if bo3:
         cmd.append("--bo3")
-    env = {**os.environ, "PYTHONPATH": str(base)}
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(base),
+        # utf-8 everywhere + never let a bot silently fall back to random
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8",
+        "PTCG_STRICT": "1",
+    }
     t0 = time.time()
     try:
         proc = subprocess.run(
@@ -144,45 +150,59 @@ def _run_pair(
 
 
 def _bradley_terry(names: list[str], cells: dict[tuple[int, int], dict]) -> dict[str, float]:
-    """Fit a simple Bradley-Terry model to the pair results."""
+    """Fit a simple Bradley-Terry model to the pair results.
+
+    Pure-numpy MM / Zermelo iteration (Hunter 2004): the MLE of the
+    strengths is the fixed point of ``s_i = w_i / sum_j n_ij / (s_i + s_j)``.
+    Each played pair contributes a 0.5 pseudo-win to each side (one extra
+    game in the denominator) so undefeated / winless players stay finite.
+    Returns log-strengths centered to mean 0.
+    """
     n = len(names)
     if n < 2:
         return {names[0]: 0.0} if names else {}
-    try:
-        import numpy as np
-        from scipy.optimize import minimize
-    except Exception:  # pragma: no cover - scipy is present in the project venv
-        return {name: 0.0 for name in names}
+    import numpy as np
 
-    rows: list[tuple[int, int, int, int]] = []
+    wins = np.zeros(n)
+    pair_games: dict[tuple[int, int], float] = {}
     for (i, j), cell in cells.items():
         if not cell.get("ok"):
             continue
         w, l = cell["wins"][0], cell["wins"][1]
-        if w + l:
-            rows.append((i, j, w, l))
-    if not rows:
+        if w + l == 0:
+            continue
+        wins[i] += w
+        wins[j] += l
+        key = (i, j) if i < j else (j, i)
+        pair_games[key] = pair_games.get(key, 0.0) + w + l
+    if not pair_games:
         return {name: 0.0 for name in names}
 
-    def nll(theta):
-        # theta has n-1 free values; the first rating is pinned to 0.
-        s = np.concatenate(([0.0], theta))
-        total = 0.0
-        for i, j, w, l in rows:
-            p = 1.0 / (1.0 + math.exp(-(s[i] - s[j])))
-            p = min(max(p, 1e-9), 1.0 - 1e-9)
-            total -= w * math.log(p) + l * math.log(1.0 - p)
-        return total + 1e-3 * float(np.dot(theta, theta))
+    # Prior: 0.5 pseudo-win each way per played pair, i.e. one extra game.
+    for (i, j), games in pair_games.items():
+        wins[i] += 0.5
+        wins[j] += 0.5
+        pair_games[(i, j)] = games + 1.0
 
-    res = minimize(
-        nll,
-        np.zeros(n - 1),
-        method="L-BFGS-B",
-        options={"maxiter": 1000},
-    )
-    s = np.concatenate(([0.0], res.x))
-    # center for readability
-    s = s - s.mean()
+    pairs = list(pair_games.items())
+    s = np.ones(n)
+    for _ in range(1000):
+        denom = np.zeros(n)
+        for (i, j), games in pairs:
+            share = games / (s[i] + s[j])
+            denom[i] += share
+            denom[j] += share
+        new = s.copy()
+        mask = denom > 0.0
+        new[mask] = wins[mask] / denom[mask]
+        new = new / new.mean()          # fix the scale (BT is identifiable up to a constant)
+        delta = float(np.max(np.abs(new - s)))
+        s = new
+        if delta < 1e-9:
+            break
+
+    s = np.log(s)
+    s = s - s.mean()                    # center for readability
     return {name: float(s[i]) for i, name in enumerate(names)}
 
 

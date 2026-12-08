@@ -1,6 +1,6 @@
 # v27: big-architecture Slowking specialist (capacity test), from scratch on side-only rows.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v27.log"
 $env:PYTHONIOENCODING = "utf-8"

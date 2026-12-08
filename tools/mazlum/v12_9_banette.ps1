@@ -1,6 +1,6 @@
 # v12.9 "Eski Usul" — v12.3 mimarisi + Banette-only fine-tune (lr 1e-4).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v12_9_banette.log"
 $env:PYTHONIOENCODING = "utf-8"

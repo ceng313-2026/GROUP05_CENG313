@@ -1,6 +1,6 @@
 # v37: big arch on 1,860 Slowking episodes (304k side-only rows), feature v2.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v37.log"
 $env:PYTHONIOENCODING = "utf-8"

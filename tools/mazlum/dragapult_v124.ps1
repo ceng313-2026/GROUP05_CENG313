@@ -1,6 +1,6 @@
 # v12.4: Dragapult + anti-meta sample weights (2.0), v12.3 stack, 1000-game final.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v124.log"
 

@@ -1,6 +1,6 @@
 # v35: squeeze v34 ep25 with a short low-lr fine-tune on the same 181k rows.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v35.log"
 $env:PYTHONIOENCODING = "utf-8"

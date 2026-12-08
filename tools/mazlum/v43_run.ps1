@@ -1,6 +1,6 @@
 # v43: Banette, all episodes (both sides), feature v2, big arch.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v43.log"
 $env:PYTHONIOENCODING = "utf-8"

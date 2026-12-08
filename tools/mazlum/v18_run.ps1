@@ -1,6 +1,6 @@
 # v18 smart meta: fine-tune from v15, screen 10 checkpoints, run full battery.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v18_train.log"
 $env:PYTHONIOENCODING = "utf-8"

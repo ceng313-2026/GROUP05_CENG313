@@ -1,6 +1,6 @@
 # v26: Slowking-side-only BC (specialist policy), from scratch.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v26.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -1,6 +1,6 @@
 # v40 resume: continue Dragapult training from the last checkpoint.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v40_resume.log"
 $env:PYTHONIOENCODING = "utf-8"

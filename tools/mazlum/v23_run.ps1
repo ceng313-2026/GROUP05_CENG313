@@ -1,6 +1,6 @@
 # v23: v21'den devam, genis taban + hedefli karisim (unutmayi azaltma denemesi).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v23.log"
 $env:PYTHONIOENCODING = "utf-8"

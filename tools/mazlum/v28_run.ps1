@@ -1,6 +1,6 @@
 # v28: win-weighted Slowking (Dragapult wins duplicated 3x), fine-tune from v26.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v28.log"
 $env:PYTHONIOENCODING = "utf-8"

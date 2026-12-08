@@ -1,6 +1,6 @@
 # v17: massive targeted dataset (2k+ pairs), then fine-tune from v13.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v17_train.log"
 $env:PYTHONIOENCODING = "utf-8"

@@ -1,6 +1,6 @@
 # v36: wide architecture (~660k params) on the 181k-row v2 dataset.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v36.log"
 $env:PYTHONIOENCODING = "utf-8"
