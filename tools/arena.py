@@ -91,17 +91,24 @@ def load_bot(path: Path) -> Bot:
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
 
+    # Bots that import their helper package lazily (inside agent(), e.g. the
+    # public-PPO bundles' ``ptcg`` package) must keep those modules loaded,
+    # otherwise every in-game import fails and the bot silently degrades to
+    # its random-legal fallback.  All ppo bundles share identical ptcg code.
+    keep_helpers = (bot_dir / "ptcg").is_dir()
+
     before = set(sys.modules)
     sys.path.insert(0, str(bot_dir))
     try:
         spec.loader.exec_module(module)
     finally:
         try:
-            sys.path.remove(str(bot_dir))
+            if not keep_helpers:
+                sys.path.remove(str(bot_dir))
         except ValueError:
             pass
         # Drop helper modules loaded from this bot folder, but keep main.
-        for loaded_name in set(sys.modules) - before:
+        for loaded_name in ([] if keep_helpers else set(sys.modules) - before):
             if loaded_name == module_name:
                 continue
             loaded = sys.modules.get(loaded_name)
@@ -283,6 +290,17 @@ def play_match(
     ``reverse_first`` again.  The first player to two round wins takes the
     match; a 1-1-1 score is a draw.
     """
+    # Kaggle opens every episode (one BO3 match) with a deck-select call
+    # (select=None).  Bots reset per-episode state there: the public-PPO
+    # bundles reset their 600 s overage clock and InfoTracker on it.  Without
+    # this call, state leaks across matches and PPO bots fall into their
+    # out-of-time random mode after a few hundred seconds of play.
+    for agent in (agent0, agent1):
+        try:
+            agent({"select": None, "current": None, "logs": [],
+                   "search_begin_input": None})
+        except Exception:  # noqa: BLE001 - a bad hook must not kill the match
+            pass
     if not bo3:
         result = play_game(agent0, agent1, deck0, deck1, reverse_first, max_steps)
         winner = result["winner"]
