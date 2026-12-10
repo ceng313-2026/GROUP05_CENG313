@@ -25,7 +25,7 @@ pokemon/
 vendor/
 cg/
 *.pdf
-*_Card_Data_*.csv
+*Card_Data*.csv
 *.so
 *.dll
 *.dylib
@@ -72,3 +72,11 @@ submissions/*
 agents/*/data/
 agents/*/models/
 agents/*/submissions/
+
+# --- student2 (distilled transformer): ship the submitted bot's weights,
+#     the card table and the bench mix weights ---
+!bots/student2_lad/student.npz
+!bots/student2_lad/cards.npz
+!kaggle/student2/cards.npz
+!bots/ladder_opps/weights.json
+!bots/ladder_opps2/weights_v2.json

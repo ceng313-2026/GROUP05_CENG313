@@ -1,0 +1,7 @@
+Policy/checkpoint: Dipam Chakraborty, MIT, pinned commit a176778d99da74a44b495bf19299b4795faf12f2
+Compatibility port: Cristobal Tudela, MIT, Kaggle public baseline dataset.
+BO3 seat/tracker fixes and new-card embeddings: Akmal Xodarev (busyaprime),
+https://www.kaggle.com/code/busyaprime/ptcg-bo3-agent-one-line-seat-fix-lb-1132-4
+This is a credited reproduction, not a claim that our team trained the model.
+Our work: byte verification, previous-agent control, stronger opponents,
+four seat/order state audit, independent test and submission verification.

@@ -1,0 +1,72 @@
+{
+ "source_games": 211,
+ "covered_games": 205,
+ "opponents": {
+  "bots/ladder_opps2/hydrapple": {
+   "archetype": "Hydrapple",
+   "games": 44,
+   "weight": 0.2146341463414634
+  },
+  "bots/ladder_opps2/alakazam": {
+   "archetype": "Alakazam",
+   "games": 40,
+   "weight": 0.1951219512195122
+  },
+  "bots/ladder_opps2/dragapult": {
+   "archetype": "Dragapult",
+   "games": 33,
+   "weight": 0.16097560975609757
+  },
+  "bots/ladder_opps2/mega_kangaskhan": {
+   "archetype": "Mega Kangaskhan",
+   "games": 16,
+   "weight": 0.07804878048780488
+  },
+  "bots/ladder_opps2/mega_lucario": {
+   "archetype": "Mega Lucario",
+   "games": 15,
+   "weight": 0.07317073170731707
+  },
+  "bots/ladder_opps2/festival_lead": {
+   "archetype": "Festival Lead",
+   "games": 10,
+   "weight": 0.04878048780487805
+  },
+  "bots/ladder_opps2/mega_lopunny": {
+   "archetype": "Mega Lopunny",
+   "games": 10,
+   "weight": 0.04878048780487805
+  },
+  "bots/ladder_opps2/marnie_s_grimmsnarl": {
+   "archetype": "Marnie's Grimmsnarl",
+   "games": 9,
+   "weight": 0.04390243902439024
+  },
+  "bots/ladder_opps2/slowking_kangaskhan": {
+   "archetype": "Slowking-Kangaskhan",
+   "games": 6,
+   "weight": 0.02926829268292683
+  },
+  "bots/ladder_opps2/teal_mask_ogerpon": {
+   "archetype": "Teal Mask Ogerpon",
+   "games": 5,
+   "weight": 0.024390243902439025
+  },
+  "bots/ladder_opps2/mega_excadrill": {
+   "archetype": "Mega Excadrill",
+   "games": 3,
+   "weight": 0.014634146341463415
+  },
+  "bots/ladder_opps2/mega_abomasnow": {
+   "archetype": "Mega Abomasnow",
+   "games": 2,
+   "weight": 0.00975609756097561
+  },
+  "bots/ladder_opps2/kangaskhan_crustle": {
+   "archetype": "Mega Kangaskhan (Crustle)",
+   "games": 12,
+   "weight": 0.05853658536585366
+  }
+ },
+ "note": "ladder_opps2 + Kangaskhan-Crustle split from Mega Kangaskhan (11/25 of its ladder games)"
+}
