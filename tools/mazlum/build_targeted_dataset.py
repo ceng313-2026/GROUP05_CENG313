@@ -27,7 +27,7 @@ for path in _SEARCH:
 import features as F  # noqa: E402
 from build_dataset import assign_split  # noqa: E402
 
-MAIN = Path(r"C:\Users\Fariz\OneDrive\Desktop\TransforMew")
+MAIN = ROOT
 DEFAULT_MANIFEST = MAIN / "replays" / "_collected.json"
 DEFAULT_REPLAYS = MAIN / "replays"
 DEFAULT_OUT = ROOT / "data" / "mazlum" / "dataset_v15_dragapult_focus.npz"

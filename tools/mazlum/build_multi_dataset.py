@@ -32,8 +32,9 @@ for path in (ROOT / "src" / "mazlum",):
 import features as F  # noqa: E402
 from build_dataset import assign_split  # noqa: E402
 
-DEFAULT_MANIFEST = Path(r"C:\Users\Fariz\OneDrive\Desktop\TransforMew\replays\_collected.json")
-DEFAULT_REPLAYS = Path(r"C:\Users\Fariz\OneDrive\Desktop\TransforMew\replays")
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_MANIFEST = _REPO_ROOT / "replays" / "_collected.json"
+DEFAULT_REPLAYS = _REPO_ROOT / "replays"
 DEFAULT_OUT = ROOT / "data" / "mazlum" / "dataset_v14_multi.npz"
 
 
