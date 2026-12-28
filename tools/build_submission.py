@@ -105,6 +105,32 @@ def main() -> int:
     shutil.copy2(deck_path, stage / "deck.csv")
 
     if bot_dir is not None:
+        if bot_dir.parent == ROOT / "bots" and bot_dir.name in (
+                "canopy", "gale", "gale_v2", "gale_v3", "wisp", "wisp_plain"):
+            from canopy_setup import FILES, RUNTIME, verify
+
+            verify()
+            if bot_dir.name != "canopy":
+                for name in ("canopy_policy.py", "finish.py"):
+                    shutil.copy2(ROOT / "bots" / "canopy" / name, stage / name)
+                if bot_dir.name in ("gale_v2", "gale_v3"):
+                    shutil.copy2(ROOT / "bots/gale/gale.py", stage / "gale.py")
+                if bot_dir.name == "gale_v3":
+                    if not (stage / "policy.npz").is_file():
+                        raise SystemExit("Missing Gale v3 weights")
+                    shutil.copy2(ROOT / "bots/gale_v2/gale_v2.py", stage / "gale_v2.py")
+                if bot_dir.name in ("gale_v3", "wisp"):
+                    profiles = stage / "profiles"
+                    profiles.mkdir()
+                    for path in (ROOT / "decks/canopy").glob("*.csv"):
+                        shutil.copy2(path, profiles / path.name)
+            elif not (stage / "adapter.npz").is_file():
+                raise SystemExit("Missing Canopy adapter. Run tools/canopy_train.py first.")
+            for name in FILES:
+                (stage / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(RUNTIME / name, stage / name)
+            shutil.copytree(ROOT / "bots/ppo_meta/ppo_dragapult/ptcg", stage / "ptcg",
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         for source, target_name in BOT_EXTRAS.get(bot_dir.name, []):
             if not source.is_file():
                 raise SystemExit(f"bundle extra not found: {source}")
