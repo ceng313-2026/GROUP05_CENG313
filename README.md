@@ -38,7 +38,7 @@ There is no `train.csv`. The observed data are the episode replays: each replay
 contains both 60-card decks, the result and every decision. We use those
 replays for the EDA and the baselines.
 
-### Current score (our own agents)
+### Assignment 1 scores (our own agents)
 
 | Submission | Deck | Member | Date | Public score | Role |
 |---|---|---:|---:|---:|---|
@@ -54,15 +54,15 @@ Deck labels are the main attacker archetype; `Dragapult / Munkidori` is the
 Munkidori variant of the Dragapult list, and the sample control uses the
 competition's Mega Abomasnow sample deck.
 
-Our own best submission is **643.1**; the top public score is **1573.9**, so
+Our own best Assignment 1 submission was **643.1**; the top public score is **1573.9**, so
 our best reaches about **41%** of the top score and the Assignment 1 baseline
 reaches **33%**. The score proof only includes our own agents:
 [`submissions/kaggle_submissions.png`](submissions/kaggle_submissions.png)
 and [`submissions/kaggle_submissions.csv`](submissions/kaggle_submissions.csv).
 
 > **Provenance.** The rule/Lean4/search bots and the Mazlum
-> behavioural-cloning models are **our own code**. Assignment 2 will document
-> our own improved implementation and cite any adapted idea.
+> behavioural-cloning models are **our own code**. Assignment 2 documents
+> our improved agents and cites the public work they build on.
 
 ### Team contributions
 
@@ -75,6 +75,21 @@ and [`submissions/kaggle_submissions.csv`](submissions/kaggle_submissions.csv).
 The detailed commit history is visible in **Insights → Contributors**. Every
 member has commits in the repository.
 
+### Assignment 2 scores
+
+| Submission | Member | Method | Public score (2026-12-27) |
+|---|---|---|---:|
+| `student2_lad.tar.gz` | Arif | Transformer distilled from a public PPO teacher, DAgger on ladder deck lists | **933.6** |
+| `gale.tar.gz` | Yunus | Public PPO weights with simulator-checked attack sequences, Mega Lopunny deck | **960.4** |
+| `ei_r1_alakazam.tar.gz` | Fariz | Public PPO weights fine-tuned with advantage-weighted regression on 7,000 own games | **874.1** |
+| `wisp_plain.tar.gz` | Yunus | Reference only: public PPO policy on a public Dragapult list | 996.3 |
+
+`ei_r1` and `gale` start from public weights, and `student2_lad` learned from the public agent. The unmodified public
+agent (`kassadin`, a probe) scored 1035.4, so we do not claim an improvement over it.
+
+All Assignment 2 runs are listed in
+[`submissions/assignment2_submissions.csv`](submissions/assignment2_submissions.csv).
+
 ## Required repository structure
 
 ```
@@ -83,9 +98,10 @@ GROUP05_CENG313/
 ├── requirements.txt                   ← Python packages used
 ├── .gitignore                         ← excludes data/ and replays/
 ├── assignment1_eda_baseline.ipynb     ← Assignment 1: EDA & baseline
-├── assignment2_solution.ipynb         ← Assignment 2: improved solution (WIP)
+├── assignment2_solution.ipynb         ← Assignment 2: improved solution, one section per member
 ├── src/
 │   ├── __init__.py
+│   ├── assignment2.py                 ← Assignment 2 tables and plots
 │   ├── data.py                        ← loading & preprocessing functions
 │   ├── models.py                      ← baseline training & evaluation
 │   └── utils.py                       ← plots, confidence intervals, proof
@@ -262,23 +278,28 @@ python tools/tournament.py --games 50
 python tools/check_deck.py bots/<bot>/deck.csv --engine
 ```
 
-## Assignment 2 plan
+## Assignment 2: improved solution
 
-The placeholder notebook is
-[`assignment2_solution.ipynb`](assignment2_solution.ipynb). Planned work:
+**Notebook:** [`assignment2_solution.ipynb`](assignment2_solution.ipynb). Each member documents a different approach.
 
-1. Board-state feature extraction from replay decisions.
-2. Compare the calibrated matchup model with a board-state value model.
-3. Behaviour cloning, then PPO fine-tuning against a league.
-4. Matchup-aware deck choice instead of one fixed list.
-5. BO3 arena evaluation with bootstrap intervals and a final Kaggle submission.
+| Section | Member | Approach |
+|---|---|---|
+| 3 | Arif | Rules and search, then a transformer distilled from a public PPO agent (behaviour cloning + DAgger) |
+| 4 | Fariz | Behaviour cloning from replays, then fine-tuning a public PPO agent on its own games |
+| 5 | Yunus | Simulator checks for a public PPO policy and replay fine-tuning on Mega Lopunny ex |
+
+The notebook reads small committed tables from `docs/assignment2/tables/`, so it runs without the competition data.
+The full log of Arif's experiments is in [`docs/assignment2_worklog.md`](docs/assignment2_worklog.md).
 
 ## Academic integrity
 
 * All notebook cells and `src/` code in this repository were written by the
   group. We did not copy Kaggle notebooks or cells.
-* Public notebooks/discussions were read for ideas only; any adapted idea will
-  be cited in a markdown cell with a link.
+* Assignment 2 uses a public PPO agent as teacher, as starting weights and as local opponent
+  ([`yinghualengyue/ptcg-strong-agent-build`](https://www.kaggle.com/code/yinghualengyue/ptcg-strong-agent-build)).
+  The notebook states in each section which parts are public and which are ours.
+* `bots/public_*`, `bots/ppo_meta/` and `bots/kassadin*` contain public agents or their runtime code. We keep them as
+  local opponents, controls and references, not as our own solutions.
 * Competition data (`data/`, `replays/`, engine) is not committed.
 * Every member can explain the cells they contributed and has meaningful
   commits in the repository.

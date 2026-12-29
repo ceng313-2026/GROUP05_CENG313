@@ -1,0 +1,19 @@
+ref,member,fileName,date,description,publicScore
+59537119,Arif,student2_lad.tar.gz,2026-12-08,Distilled transformer + DAgger on ladder deck lists,933.6
+59488763,Arif,student2_final.tar.gz,2026-12-07,Distilled transformer (BC + 6 DAgger rounds),878.3
+59509593,Arif,student2_hyd.tar.gz,2026-12-07,Distilled transformer + Hydrapple DAgger,870.1
+59488779,Arif,student2_ens_fb.tar.gz,2026-12-07,Ensemble of the final and the bigger transformer,770.4
+59465776,Arif,student2_r3.tar.gz,2026-12-07,Distilled transformer after DAgger round 3,762.4
+59465799,Arif,student2_ens123.tar.gz,2026-12-07,Ensemble of DAgger rounds 1-3,754.7
+60072217,Yunus,gale.tar.gz,2026-12-18,"Gale v1: Mega Lopunny + Mega Froslass, public PPO with engine-checked attack, retreat and gust sequencing",960.4
+60169224,Yunus,gale_v3.tar.gz,2026-12-20,"Gale v3: Lopunny and Froslass, replay-finetuned PPO, verified finishes and opponent-response search",774.3
+60216374,Yunus,wisp_plain.tar.gz,2026-12-21,"Wisp Plain: Dragapult ex, Petit Canard deck with public PPO and greedy decisions",996.3
+59545771,Fariz,ei_r1_alakazam.tar.gz,2026-12-08,"ei_r1: public PPO fine-tuned with advantage-weighted regression on 7,000 self-collected games, Alakazam deck",874.1
+57957138,Fariz,mazlum.tar.gz,2026-11-03,"Mazlum v15: own BC attention model (148k params, NumPy), Banette, fine-tuned on Banette-vs-Dragapult replays",643.1
+58055944,Fariz,mazlum_v21_matchups.tar.gz,2026-11-06,"Mazlum v21: v15 fine-tuned on replays of our losing matchups (Hydrapple, Archaludon, Festival Lead)",622.6
+57835594,Fariz,mazlum.tar.gz,2026-10-31,"Mazlum Banette BC with 37-dim engineered state features",622.6
+58165389,Fariz,mazlum.tar.gz,2026-11-09,"Mazlum v43: bigger BC model (296k params), 700k Banette decisions",601.4
+58074327,Fariz,mazlum_v41_banette.tar.gz,2026-11-07,"Mazlum v41: bigger BC model, 345k Banette decisions",589.7
+57643520,Fariz,mazlum.tar.gz,2026-10-25,"Mazlum v9: first BC attention model (2 heads x 2 blocks)",511.6
+58053574,Fariz,mazlum_v34_slowking.tar.gz,2026-11-06,"Mazlum v34: BC on Slowking-Kangaskhan replays (1,091 games)",237.5
+58031843,Fariz,mazlum_v22_slowking.tar.gz,2026-11-05,"Mazlum v22: BC on Slowking-Kangaskhan replays (513 games), from scratch",179.1
