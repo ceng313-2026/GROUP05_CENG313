@@ -30,8 +30,26 @@ BOT_DIR = Path(__file__).resolve().parent
 ROOT = BOT_DIR.parents[1]
 
 MODEL_ENV = "MAZLUM_MODEL"
+TRACE_ENV = "MAZLUM_TRACE"
+_TRACE_PATH = os.environ.get(TRACE_ENV, "").strip()
 NORMALIZER_KEYS = ("state_mean", "state_std", "option_mean", "option_std")
 NEG_INF = -1e9
+CLEFAIRY_ID = 272       # Lillie's Clefairy ex (Dragon counter)
+DRAGON_ENERGY = 9
+_CARD_CACHE: dict | None = None
+
+
+def _card_info() -> dict:
+    """Card metadata keyed by raw card id (lazy; cg ships in the bundle)."""
+    global _CARD_CACHE
+    if _CARD_CACHE is None:
+        try:
+            from cg.api import all_card_data
+
+            _CARD_CACHE = {int(card.cardId): card for card in all_card_data()}
+        except Exception:
+            _CARD_CACHE = {}
+    return _CARD_CACHE
 
 
 def _import_features():
@@ -92,8 +110,12 @@ class MazlumPolicy:
             if name not in NORMALIZER_KEYS and name != "arch"
         }
         self.features = features_module
+        state_dim = int(self.weights["state_proj.weight"].shape[1])
+        if state_dim > features_module.STATE_FEATURE_SIZE:
+            features_module.configure(2)
         self.deck = list(deck)
         self.model_path = model_path
+        self.second = None
         self.lethal_index = features_module.OPTION_FEATURE_NAMES.index("attack_lethal")
 
         self.is_big = "blocks.0.q.weight" in self.weights
@@ -111,6 +133,11 @@ class MazlumPolicy:
         # Hybrid rule; can be disabled for ablations.
         self.use_lethal = True
         self.lethal_overrides = 0
+        self.tech_overrides = 0
+        self.engine_overrides = 0
+        # Off by default: forcing Clefairy tested 3/40 vs 6/30 baseline (no gain).
+        self.use_tech_rule = os.environ.get("MAZLUM_TECH_RULE", "0") == "1"
+        self.use_engine_rule = os.environ.get("MAZLUM_ENGINE_RULE", "0") == "1"
 
     # -- forward pass ------------------------------------------------------
     @staticmethod
@@ -236,10 +263,29 @@ class MazlumPolicy:
         card_ids = self.features.card_ids_matrix(obs_dict)
 
         logits = self.logits(state, option_matrix, card_ids, mask)
+        if self.second is not None:
+            other = self.second.logits(state, option_matrix, card_ids, mask)
+            logits = 0.5 * (logits + other)
         logits = np.where(mask == 0, NEG_INF, logits)
 
         count = max(1, min_count)
         count = min(count, max_count)
+
+        # Deck rule: vs a Dragon Active, play the Clefairy tech as soon as it is legal.
+        if count == 1:
+            tech = self._tech_override(obs_dict, options)
+            if tech is not None:
+                self.tech_overrides += 1
+                _trace_decision(obs_dict, select, options, [tech])
+                return [tech]
+
+        # Engine rule: always fire Smoochum's Delightful Kiss (energy acceleration).
+        if count == 1:
+            engine = self._engine_override(options)
+            if engine is not None:
+                self.engine_overrides += 1
+                _trace_decision(obs_dict, select, options, [engine])
+                return [engine]
 
         # Hybrid policy: a legal lethal attack overrides the network entirely.
         if count == 1 and self.use_lethal:
@@ -248,6 +294,7 @@ class MazlumPolicy:
             if lethal_indices.size:
                 best = lethal_indices[int(np.argmax(logits[lethal_indices]))]
                 self.lethal_overrides += 1
+                _trace_decision(obs_dict, select, options, [int(best)])
                 return [int(best)]
 
         chosen: list[int] = []
@@ -264,7 +311,95 @@ class MazlumPolicy:
                     chosen.append(index)
                 if len(chosen) >= min_count:
                     break
+        _trace_decision(obs_dict, select, options, chosen)
         return chosen[:max_count]
+
+    def _engine_override(self, options: list) -> int | None:
+        """Engine rule: use Smoochum's Delightful Kiss (2 Psychic Energy to bench).
+
+        Human top-20 pilots fire this in ~75% of Slowking games; the BC policy
+        only in ~20%, which starves the Slowking/Kyurem plan of energy.
+        """
+        if not self.use_engine_rule:
+            return None
+        for index, opt in enumerate(options):
+            if int(opt.get("type", -1)) != 13:
+                continue
+            if int(opt.get("attackId") or -1) == 242:
+                return index
+        return None
+
+    def _tech_override(self, obs_dict: dict, options: list) -> int | None:
+        """Deck rule: play Lillie's Clefairy ex vs a Dragon Active.
+
+        The BC policy under-uses this 1-of tech (5/30 games in the Dragapult
+        trace), which is exactly the card that answers Dragapult ex.
+        """
+        if not self.use_tech_rule:
+            return None
+        current = obs_dict.get("current") or {}
+        player = int(current.get("yourIndex", 0))
+        try:
+            active = self.features._active(obs_dict, 1 - player)
+        except Exception:
+            return None
+        if not active:
+            return None
+        card = _card_info().get(int(active["id"]))
+        if card is None or int(getattr(card, "energyType", -1)) != DRAGON_ENERGY:
+            return None
+        for index, opt in enumerate(options):
+            if int(opt.get("type", -1)) != 7:
+                continue
+            try:
+                actor, _ = self.features._option_cards(obs_dict, player, opt)
+            except Exception:
+                continue
+            if int(actor or 0) == CLEFAIRY_ID:
+                return index
+        return None
+
+
+def _trace_decision(obs_dict: dict, select: dict, options: list, chosen: list[int]) -> None:
+    """Optional JSONL trace (MAZLUM_TRACE=path) for offline diagnosis."""
+    if not _TRACE_PATH:
+        return
+    try:
+        import json
+
+        player = int((obs_dict.get("current") or {}).get("yourIndex", 0))
+        feats = getattr(_POLICY, "features", None)
+        picked = []
+        for index in chosen:
+            if 0 <= index < len(options):
+                opt = options[index]
+                actor_id = target_id = None
+                if feats is not None:
+                    try:
+                        actor_id, target_id = feats._option_cards(obs_dict, player, opt)
+                    except Exception:
+                        pass
+                picked.append({
+                    "type": opt.get("type"),
+                    "cardId": opt.get("cardId"),
+                    "attackId": opt.get("attackId"),
+                    "area": opt.get("area"),
+                    "index": opt.get("index"),
+                    "actor": actor_id,
+                    "target": target_id,
+                })
+        current = obs_dict.get("current") or {}
+        record = {
+            "turn": current.get("turn"),
+            "selectType": select.get("type"),
+            "context": select.get("context"),
+            "optionCount": len(options),
+            "picked": picked,
+        }
+        with open(_TRACE_PATH, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
 
 
 _POLICY: MazlumPolicy | None = None
@@ -282,6 +417,12 @@ def get_policy() -> MazlumPolicy:
                 f"Searched:\n  {searched}"
             )
         _POLICY = MazlumPolicy(model_path, _import_features(), load_deck())
+    if _POLICY.second is None:
+        extra = os.environ.get("MAZLUM_MODEL2", "").strip()
+        if extra:
+            extra_path = Path(extra)
+            if extra_path.is_file():
+                _POLICY.second = MazlumPolicy(extra_path, _import_features(), load_deck())
     return _POLICY
 
 

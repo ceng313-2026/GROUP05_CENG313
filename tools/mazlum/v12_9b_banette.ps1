@@ -1,6 +1,6 @@
 # v12.9b — corrected fine-tune: arena her 3 epoch (print-every = arena-every).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v12_9b.log"
 $env:PYTHONIOENCODING = "utf-8"

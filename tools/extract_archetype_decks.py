@@ -13,7 +13,7 @@ Examples
 
     python3 tools/extract_archetype_decks.py \
         --archetype Dragapult --top 5 --source top20 \
-        --out /tmp/opencode/drag_lists --prefix dragapult_top20
+        --out decks/drag_lists --prefix dragapult_top20
 """
 
 from __future__ import annotations

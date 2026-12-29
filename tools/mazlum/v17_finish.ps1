@@ -1,6 +1,6 @@
 # v17 finish: confirm epoch_006 over 1000 games, then full battery.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v17_finish.log"
 $env:PYTHONIOENCODING = "utf-8"

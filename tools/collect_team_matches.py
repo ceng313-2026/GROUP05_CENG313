@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download a bounded set of public matches (wins and losses) for one team."""
 from __future__ import annotations
-import csv, json, shutil, subprocess, sys, time
+import csv, json, shutil, subprocess, sys, tempfile, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -11,7 +11,7 @@ KAGGLE = ROOT / ".venv" / "bin" / "kaggle"
 TEAM = "Petit Canard"
 SUB = "57699225"
 OUT = ROOT / "replays" / "top2_policy"
-TMP = Path("/tmp/opencode/top2_policy_tmp")
+TMP = Path(tempfile.gettempdir()) / "top2_policy_tmp"
 LIMIT = 180
 WORKERS = 4
 

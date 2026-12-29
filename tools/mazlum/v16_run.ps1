@@ -1,6 +1,6 @@
 # v16: low-rank dataset from our own Kaggle matches, then self-critique fine-tune.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v16_train.log"
 $env:PYTHONIOENCODING = "utf-8"

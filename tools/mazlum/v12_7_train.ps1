@@ -1,6 +1,6 @@
 # v12.7 "Buyuk Veri" — asama 2: derle, sifirdan egit (40 epoch), 1000 mac arena.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v12_7_train.log"
 $env:PYTHONIOENCODING = "utf-8"

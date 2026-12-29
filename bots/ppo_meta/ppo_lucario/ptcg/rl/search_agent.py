@@ -181,7 +181,7 @@ class SearchAgent:
         self.policy.eval()
         self.policy.to(self.device)
         self.policy.freeze_tables()
-        self.deck = [int(l) for l in open(deck_path) if l.strip()][:60]
+        self.deck = [int(l) for l in open(deck_path, encoding="utf-8") if l.strip()][:60]
         self.row = np.zeros((1, OBS_SIZE), dtype=np.float32)
         # filler for OUR zones only (padding when tracker knowledge runs
         # short) — epistemically ours to use
@@ -219,7 +219,7 @@ class SearchAgent:
         for deck_dir in dirs:
             pool = []
             for f in sorted(glob.glob(os.path.join(deck_dir, "*.csv"))):
-                ids = [int(l) for l in open(f) if l.strip()]
+                ids = [int(l) for l in open(f, encoding="utf-8") if l.strip()]
                 if len(ids) == 60:
                     pool.append(ids)
             if pool:

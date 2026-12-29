@@ -1,6 +1,6 @@
 # Dragapult data scaling: collect -> build -> train v12.1 -> 1000-game arena.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_scale.log"
 

@@ -1,6 +1,6 @@
 ﻿# v19 big brain: 4x4 d=80 Pre-LN over 37-dim state, cold start on v17 data.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v19.log"
 $env:PYTHONIOENCODING = "utf-8"

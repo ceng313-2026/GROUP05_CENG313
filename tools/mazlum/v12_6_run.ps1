@@ -1,6 +1,6 @@
 # v12.6 "Sinirlari Kaldir": v12.3 data (385k, equal weight), epochs 100, patience 10.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v12_6.log"
 

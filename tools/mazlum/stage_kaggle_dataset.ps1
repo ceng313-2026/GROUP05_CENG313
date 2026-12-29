@@ -1,6 +1,6 @@
 # Stage the v12.7 dataset + code for `kaggle datasets create`.
 $ErrorActionPreference = "Stop"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $stage = "C:\Users\Fariz\AppData\Local\Temp\opencode\kaggle_ds\mazlum-dragapult-v127"
 
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }

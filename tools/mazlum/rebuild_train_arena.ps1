@@ -1,6 +1,6 @@
 # Rebuild the dataset from all mined replays, retrain, then measure 1000 games.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_rebuild.log"
 

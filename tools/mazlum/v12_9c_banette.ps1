@@ -1,6 +1,6 @@
 # v12.9c — Banette fine-tune with v12.3's mixture ratio (anti-meta weight 0.5).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v12_9c.log"
 $env:PYTHONIOENCODING = "utf-8"

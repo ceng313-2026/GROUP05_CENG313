@@ -1,6 +1,6 @@
 # v12.7 "Buyuk Veri" — asama 1: Dragapult episode madenciligi (hedef 3.200).
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_collect_v12_7.log"
 $env:PYTHONIOENCODING = "utf-8"

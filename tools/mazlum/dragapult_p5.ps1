@@ -1,6 +1,6 @@
 ﻿# Dragapult early-stopping repair: patience 5, 200-game mini arena, 1000-game final.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_patience5.log"
 

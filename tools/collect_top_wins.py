@@ -8,6 +8,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -15,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KAGGLE = ROOT / ".venv" / "bin" / "kaggle"
 OUT = ROOT / "replays" / "top5_nov1"
-TMP = Path("/tmp/opencode/top5_download")
+TMP = Path(tempfile.gettempdir()) / "top5_download"
 TARGET = 50
 MAX_ATTEMPTS = 220
 

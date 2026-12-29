@@ -1,6 +1,6 @@
 # Champion re-measurement: v12.3 (model.npz) vs Banette, fresh seed + shuffled turn order.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v123_recheck.log"
 $env:PYTHONIOENCODING = "utf-8"

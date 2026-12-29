@@ -1,6 +1,6 @@
 # From-scratch Dragapult: pure-win dataset, random init, v12.3 stack, 1000-game final.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_scratch.log"
 

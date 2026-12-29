@@ -27,7 +27,7 @@ for path in _SEARCH:
 import features as F  # noqa: E402
 from build_dataset import assign_split  # noqa: E402
 
-MAIN = Path(r"C:\Users\Fariz\OneDrive\Desktop\TransforMew")
+MAIN = ROOT
 DEFAULT_MANIFEST = MAIN / "replays" / "_collected.json"
 DEFAULT_REPLAYS = MAIN / "replays"
 DEFAULT_OUT = ROOT / "data" / "mazlum" / "dataset_v15_dragapult_focus.npz"
@@ -45,7 +45,12 @@ def main() -> int:
     parser.add_argument("--archetype", default=None, help="require this archetype in the episode")
     parser.add_argument("--val-fraction", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--schema", type=int, default=1, help="feature schema (1 legacy, 2 extended)")
+    parser.add_argument("--only-side", default=None,
+                        help="keep only this archetype's decisions (halves memory)")
     args = parser.parse_args()
+
+    F.configure(args.schema)
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     wanted = None
@@ -69,8 +74,8 @@ def main() -> int:
     print(f"selected episodes: {len(episodes)}", flush=True)
 
     cap = args.capacity
-    states = np.empty((cap, F.STATE_FEATURE_SIZE), dtype=np.float16)
-    options = np.empty((cap, F.MAX_OPTIONS, F.OPTION_FEATURE_SIZE), dtype=np.float16)
+    states = np.empty((cap, F.state_feature_size()), dtype=np.float16)
+    options = np.empty((cap, F.MAX_OPTIONS, F.option_feature_size()), dtype=np.float16)
     card_ids = np.empty((cap, F.MAX_OPTIONS, 2), dtype=np.int16)
     mask = np.empty((cap, F.MAX_OPTIONS), dtype=np.float16)
     label = np.empty(cap, dtype=np.int64)
@@ -98,9 +103,16 @@ def main() -> int:
 
         eid = int(entry["episode_id"])
         before = rows
+        side_index = None
+        if args.only_side:
+            arch = entry.get("archetypes") or []
+            if args.only_side in arch:
+                side_index = arch.index(args.only_side)
         for decision, state, option_matrix, m, ids in decisions:
             if rows >= cap:
                 break
+            if side_index is not None and int(decision.player) != side_index:
+                continue
             if not F.has_board(decision.observation):
                 skipped_no_board += 1
                 continue

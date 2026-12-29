@@ -1,6 +1,6 @@
 # v19 ep14: 1000-game confirmation vs dragapult and banette.
 $ErrorActionPreference = "Continue"
-$root = "C:\Users\Fariz\OneDrive\Desktop\TransforMew"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $log = Join-Path $env:TEMP "mazlum_v19_confirm.log"
 $env:PYTHONIOENCODING = "utf-8"
