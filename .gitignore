@@ -81,3 +81,7 @@ agents/*/submissions/
 !kaggle/student2/cards.npz
 !bots/ladder_opps/weights.json
 !bots/ladder_opps2/weights_v2.json
+
+# Assignment 2 trained layers only. The base PPO checkpoint stays local.
+!bots/canopy/adapter.npz
+!bots/gale_v3/policy.npz
