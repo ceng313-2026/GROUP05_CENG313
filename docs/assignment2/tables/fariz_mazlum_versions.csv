@@ -1,0 +1,16 @@
+version,change,decisions,local_opponent,local_matches,local_win_rate,kaggle,kept
+v5,MLP on 73-dim state + 41-dim options,108219,Banette rule bot,300,79.7,,yes
+v6,DAgger with our rule bot as teacher (2 rounds),131786,Banette rule bot,300,41.0,,no
+v7,3.8x more replays (1133 games),436204,Banette rule bot,600,75.0,,no
+v8,single-head attention over options (106k params),436204,Banette rule bot,300,79.3,,yes
+v9,2 heads x 2 attention blocks (148k params),436204,Banette rule bot,1000,81.8,511.6,yes
+v10,1800 games and fixed early stopping,679330,Banette rule bot,1000,85.6,,yes
+v13,37-dim engineered state (prizes; deck and discard counts),680104,Banette rule bot,1000,94.8,,yes
+v13,same model,680104,Dragapult rule bot,1000,42.4,,
+v14b,one model for 40 archetypes,900000,Dragapult rule bot,500,37.6,,no
+v15,fine-tune on Banette-vs-Dragapult replays,322160,Dragapult rule bot,1000,55.6,643.1,yes
+v16,fine-tune on our own Kaggle games,198661,Dragapult rule bot,500,47.8,,no
+v17,2.1x more Banette-vs-Dragapult replays,671486,Dragapult rule bot,1500,55.9,,no
+v18,only games that Banette won (top-200 teams),732194,Dragapult rule bot,500,50.6,,no
+v19,2x bigger model (296k params) from scratch,671486,Dragapult rule bot,1500,57.5,,no
+v21,fine-tune on our losing ladder matchups,174771,Dragapult rule bot,1000,47.4,622.6,no

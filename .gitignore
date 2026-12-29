@@ -57,6 +57,7 @@ submissions/*
 !submissions/mazlum.tar.gz
 !submissions/README.md
 !submissions/kaggle_submissions.csv
+!submissions/assignment2_submissions.csv
 !submissions/kaggle_submissions.png
 
 # --- Large archives / local scratch data (never commit) ---

@@ -1,0 +1,105 @@
+pool,agent,opponent,wins,losses,draws,excluded
+Screen,PPO Lopunny,alakazam,7,1,0,0
+Screen,PPO Lopunny,banette,8,0,0,0
+Screen,PPO Lopunny,blaziken,6,2,0,0
+Screen,PPO Lopunny,excadrill,8,0,0,0
+Screen,PPO Lopunny,hydrapple,3,5,0,0
+Screen,PPO Lopunny,kangaskhan,8,0,0,0
+Screen,PPO Lopunny,lad,4,4,0,0
+Screen,PPO Lopunny,lopunny,3,5,0,0
+Screen,PPO Lopunny,lucario,0,8,0,0
+Screen,PPO Lopunny,petit,4,4,0,0
+Screen,Gale v1,alakazam,11,1,0,0
+Screen,Gale v1,banette,12,0,0,0
+Screen,Gale v1,blaziken,9,3,0,0
+Screen,Gale v1,excadrill,11,1,0,0
+Screen,Gale v1,hydrapple,4,8,0,0
+Screen,Gale v1,kangaskhan,10,2,0,0
+Screen,Gale v1,lad,7,5,0,0
+Screen,Gale v1,lopunny,5,7,0,0
+Screen,Gale v1,lucario,1,11,0,0
+Screen,Gale v1,petit,4,8,0,0
+V2,Gale v1,alakazam,11,1,0,0
+V2,Gale v1,blaziken,8,4,0,0
+V2,Gale v1,double_froslass,6,6,0,0
+V2,Gale v1,fast_excadrill,2,10,0,0
+V2,Gale v1,festival,6,6,0,0
+V2,Gale v1,lopunny,4,8,0,0
+V2,Gale v1,lucario,1,11,0,0
+V2,Gale v1,petit,9,3,0,0
+V2,Gale v2,alakazam,12,0,0,0
+V2,Gale v2,blaziken,11,1,0,0
+V2,Gale v2,double_froslass,2,10,0,0
+V2,Gale v2,fast_excadrill,2,10,0,0
+V2,Gale v2,festival,6,6,0,0
+V2,Gale v2,lopunny,1,11,0,0
+V2,Gale v2,lucario,2,10,0,0
+V2,Gale v2,petit,6,6,0,0
+V3,Gale v1,alakazam,109,14,0,3
+V3,Gale v1,blaziken,83,43,0,0
+V3,Gale v1,double_froslass,48,78,0,0
+V3,Gale v1,fast_excadrill,11,115,0,0
+V3,Gale v1,festival,60,66,0,0
+V3,Gale v1,lopunny,52,74,0,0
+V3,Gale v1,lucario,9,117,0,0
+V3,Gale v1,petit,56,70,0,0
+V3,Always specialist,alakazam,109,16,0,1
+V3,Always specialist,blaziken,85,41,0,0
+V3,Always specialist,double_froslass,51,75,0,0
+V3,Always specialist,fast_excadrill,33,93,0,0
+V3,Always specialist,festival,56,70,0,0
+V3,Always specialist,lopunny,49,75,0,2
+V3,Always specialist,lucario,7,119,0,0
+V3,Always specialist,petit,46,80,0,0
+V3,Gale v3,alakazam,110,13,0,3
+V3,Gale v3,blaziken,78,48,0,0
+V3,Gale v3,double_froslass,50,76,0,0
+V3,Gale v3,fast_excadrill,23,103,0,0
+V3,Gale v3,festival,61,65,0,0
+V3,Gale v3,lopunny,59,67,0,0
+V3,Gale v3,lucario,12,114,0,0
+V3,Gale v3,petit,58,68,0,0
+Wisp,Plain,alakazam,71,21,0,0
+Wisp,Plain,banette,87,5,0,0
+Wisp,Plain,blaziken,55,37,0,0
+Wisp,Plain,double_froslass,44,48,0,0
+Wisp,Plain,fast_excadrill,16,76,0,0
+Wisp,Plain,festival,66,26,0,0
+Wisp,Plain,hydrapple,42,50,0,0
+Wisp,Plain,kangaskhan,45,47,0,0
+Wisp,Plain,lopunny,41,51,0,0
+Wisp,Plain,lucario,49,43,0,0
+Wisp,Plain,petit,51,41,0,0
+Wisp,Full,alakazam,67,25,0,0
+Wisp,Full,banette,89,3,0,0
+Wisp,Full,blaziken,52,40,0,0
+Wisp,Full,double_froslass,46,46,0,0
+Wisp,Full,fast_excadrill,23,69,0,0
+Wisp,Full,festival,68,24,0,0
+Wisp,Full,hydrapple,39,53,0,0
+Wisp,Full,kangaskhan,41,51,0,0
+Wisp,Full,lopunny,37,55,0,0
+Wisp,Full,lucario,54,38,0,0
+Wisp,Full,petit,37,55,0,0
+Wisp,Selective,alakazam,62,30,0,0
+Wisp,Selective,banette,88,4,0,0
+Wisp,Selective,blaziken,53,39,0,0
+Wisp,Selective,double_froslass,48,44,0,0
+Wisp,Selective,fast_excadrill,23,69,0,0
+Wisp,Selective,festival,81,11,0,0
+Wisp,Selective,hydrapple,29,63,0,0
+Wisp,Selective,kangaskhan,41,51,0,0
+Wisp,Selective,lopunny,46,46,0,0
+Wisp,Selective,lucario,43,49,0,0
+Wisp,Selective,petit,38,54,0,0
+Wisp,Moltres,alakazam,58,34,0,0
+Wisp,Moltres,banette,86,6,0,0
+Wisp,Moltres,blaziken,41,51,0,0
+Wisp,Moltres,double_froslass,40,52,0,0
+Wisp,Moltres,fast_excadrill,24,68,0,0
+Wisp,Moltres,festival,67,25,0,0
+Wisp,Moltres,hydrapple,48,44,0,0
+Wisp,Moltres,kangaskhan,46,46,0,0
+Wisp,Moltres,lopunny,34,58,0,0
+Wisp,Moltres,lucario,42,50,0,0
+Wisp,Moltres,petit,25,67,0,0

@@ -1,0 +1,43 @@
+experiment,candidate,seed,opponent,cand_wins,cand_games,ctrl_wins,ctrl_games,cand_sec_per_game,ctrl_sec_per_game
+search,kassadin_search,42,hydrapple_dipam,76,100,75,100,42.3,8.5
+search,kassadin_search,42,mega_kangaskhan_kawatta,32,100,42,100,97.0,10.4
+search,kassadin_search,42,mega_lopunny_yarki,3,100,12,100,112.7,10.5
+search,kassadin_search,42,dragapult_petit,44,100,46,100,46.7,9.3
+search,kassadin_search,42,dragapult_tyr,41,100,41,100,40.4,9.2
+search,kassadin_search,42,alakazam_1074,48,95,45,100,54.6,9.5
+ei_r1,"ei_r1 (round 1, epoch 1)",42,hydrapple_dipam,74,100,69,100,10.0,8.9
+ei_r1,"ei_r1 (round 1, epoch 1)",42,mega_kangaskhan_kawatta,35,100,33,100,10.9,11.1
+ei_r1,"ei_r1 (round 1, epoch 1)",42,mega_lopunny_yarki,15,100,13,90,11.7,11.9
+ei_r1,"ei_r1 (round 1, epoch 1)",42,dragapult_petit,47,100,33,100,10.3,10.7
+ei_r1,"ei_r1 (round 1, epoch 1)",42,dragapult_tyr,36,100,37,100,10.2,10.8
+ei_r1,"ei_r1 (round 1, epoch 1)",42,alakazam_1074,45,95,47,95,11.2,11.0
+ei_r1,"ei_r1 (round 1, epoch 1)",7,hydrapple_dipam,76,100,73,100,11.7,12.1
+ei_r1,"ei_r1 (round 1, epoch 1)",7,mega_kangaskhan_kawatta,35,100,35,100,15.5,15.2
+ei_r1,"ei_r1 (round 1, epoch 1)",7,mega_lopunny_yarki,10,100,9,100,15.5,15.8
+ei_r1,"ei_r1 (round 1, epoch 1)",7,dragapult_petit,48,100,44,100,14.0,13.7
+ei_r1,"ei_r1 (round 1, epoch 1)",7,dragapult_tyr,45,100,39,100,13.5,13.5
+ei_r1,"ei_r1 (round 1, epoch 1)",7,alakazam_1074,55,100,42,95,15.3,14.4
+ei_r1,"ei_r1 (round 1, epoch 1)",99,hydrapple_dipam,76,100,71,100,13.3,13.5
+ei_r1,"ei_r1 (round 1, epoch 1)",99,mega_kangaskhan_kawatta,34,100,25,100,17.6,17.8
+ei_r1,"ei_r1 (round 1, epoch 1)",99,mega_lopunny_yarki,6,90,8,95,17.9,18.8
+ei_r1,"ei_r1 (round 1, epoch 1)",99,dragapult_petit,34,100,46,100,15.6,15.8
+ei_r1,"ei_r1 (round 1, epoch 1)",99,dragapult_tyr,31,100,33,100,16.0,15.5
+ei_r1,"ei_r1 (round 1, epoch 1)",99,alakazam_1074,61,95,44,95,16.9,16.0
+ei_r1_e2,"round 1, epoch 2",42,hydrapple_dipam,71,100,76,100,9.4,15.3
+ei_r1_e2,"round 1, epoch 2",42,mega_kangaskhan_kawatta,29,100,35,100,11.5,19.9
+ei_r1_e2,"round 1, epoch 2",42,mega_lopunny_yarki,8,95,11,95,11.8,21.0
+ei_r1_e2,"round 1, epoch 2",42,dragapult_petit,37,100,40,100,13.2,19.2
+ei_r1_e2,"round 1, epoch 2",42,dragapult_tyr,35,100,38,100,18.2,18.1
+ei_r1_e2,"round 1, epoch 2",42,alakazam_1074,45,100,43,100,20.0,18.0
+ei_r2,"ei_r2 (round 2, epoch 1)",42,hydrapple_dipam,72,100,73,100,15.5,15.7
+ei_r2,"ei_r2 (round 2, epoch 1)",42,mega_kangaskhan_kawatta,29,100,37,100,20.1,18.5
+ei_r2,"ei_r2 (round 2, epoch 1)",42,mega_lopunny_yarki,14,100,8,100,20.5,20.3
+ei_r2,"ei_r2 (round 2, epoch 1)",42,dragapult_petit,42,100,45,100,18.2,18.1
+ei_r2,"ei_r2 (round 2, epoch 1)",42,dragapult_tyr,34,100,40,100,17.7,17.8
+ei_r2,"ei_r2 (round 2, epoch 1)",42,alakazam_1074,42,95,52,100,20.0,19.5
+ei_r2,"ei_r2 (round 2, epoch 1)",7,hydrapple_dipam,71,100,84,100,15.5,15.5
+ei_r2,"ei_r2 (round 2, epoch 1)",7,mega_kangaskhan_kawatta,42,100,28,100,19.8,20.2
+ei_r2,"ei_r2 (round 2, epoch 1)",7,mega_lopunny_yarki,14,100,7,100,22.5,21.2
+ei_r2,"ei_r2 (round 2, epoch 1)",7,dragapult_petit,53,100,50,100,18.5,18.7
+ei_r2,"ei_r2 (round 2, epoch 1)",7,dragapult_tyr,33,100,34,100,17.8,17.9
+ei_r2,"ei_r2 (round 2, epoch 1)",7,alakazam_1074,39,100,49,100,20.5,18.1
